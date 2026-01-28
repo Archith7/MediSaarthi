@@ -78,10 +78,24 @@ async def lifespan(app: FastAPI):
 
 # Create FastAPI app
 app = FastAPI(
-    title="Lab Analytics API",
-    description="API for querying and analyzing lab test results",
-    version="1.0.0",
+    title="MediSaarthi API",
+    description="AI-powered lab report analysis and natural language querying system",
+    version="2.0.0",
     lifespan=lifespan
+)
+
+# CORS Configuration for production
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://medisaarthi.vercel.app",  # Production frontend
+        "https://*.vercel.app",           # Vercel preview deployments
+        "http://localhost:3000",          # Local development
+        "http://localhost:3001",          # Alternative local port
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # CORS middleware - Updated for Vercel frontend

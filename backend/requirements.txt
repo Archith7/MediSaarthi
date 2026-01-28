@@ -1,16 +1,11 @@
 # Lab Report Analytics System - Requirements
-# Core dependencies
+# Core dependencies optimized for cloud deployment
 
-# OCR (optional - for image processing)
-paddleocr==2.9.1
-paddlepaddle==3.0.0  # Compatible with PaddleOCR 2.9.1
-
-# Image processing
-opencv-python>=4.8.0
+# Image processing (headless version for server deployment)
+opencv-python-headless>=4.8.0
 Pillow>=10.0.0
-numpy==1.24.4
-scipy==1.10.1
-scikit-image==0.21.0
+numpy>=1.24.0
+scipy>=1.10.0
 
 # Database - Async MongoDB
 motor>=3.3.0
@@ -18,7 +13,7 @@ pymongo>=4.6.0
 
 # API Framework
 fastapi>=0.109.0
-uvicorn>=0.27.0
+uvicorn[standard]>=0.27.0
 python-multipart>=0.0.6
 
 # HTTP client for Groq API
@@ -34,3 +29,9 @@ email-validator>=2.0.0
 
 # Utilities
 python-dotenv>=1.0.0
+gunicorn>=21.0.0
+
+# Optional OCR (commented out for smaller deployment - can enable later)
+# paddleocr==2.9.1
+# paddlepaddle==3.0.0
+# scikit-image==0.21.0

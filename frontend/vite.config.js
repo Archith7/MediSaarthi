@@ -5,16 +5,22 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
-    strictPort: false,  // Allow fallback to other ports if 3000 is busy
+    strictPort: false,
     proxy: {
       '/api': {
-        target: 'http://127.0.0.1:8000',
+        target: process.env.VITE_API_URL || 'http://127.0.0.1:8000',
         changeOrigin: true,
       },
       '/health': {
-        target: 'http://127.0.0.1:8000',
+        target: process.env.VITE_API_URL || 'http://127.0.0.1:8000',
         changeOrigin: true,
       }
     }
+  },
+  build: {
+    outDir: 'dist'
+  },
+  define: {
+    global: 'globalThis',
   }
 })
