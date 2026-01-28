@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+
+# Node.js (Frontend)
+node_modules/
+frontend/dist/
+frontend/build/
+
+# Test outputs
+coverage/
+.pytest_cache/
+.coverage
+
+# Data files
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+
+# Images (optional - uncomment if you don't want to commit images)
+# backend/images/
