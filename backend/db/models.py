@@ -118,7 +118,7 @@ class MongoManager:
         await collection.create_index([("report_type", 1), ("is_abnormal", 1)])
         await collection.create_index([("canonical_test", 1), ("is_abnormal", 1)])
         
-        print(f"✅ MongoDB indexes created on '{COLLECTION_NAME}'")
+        print(f"[+] MongoDB indexes created on '{COLLECTION_NAME}'")
     
     async def get_collection(self):
         """Get the test results collection"""

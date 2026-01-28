@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   FileText, Brain, BarChart3, Shield, Zap, Users, 
   CheckCircle2, ArrowRight, Star, Sparkles, Activity,
-  Upload, MessageSquare, Database, Globe, Lock, Clock
+  Upload, MessageSquare, Database, Globe, Lock, Clock,
+  Scan, FileSearch, PieChart, TrendingUp, Loader2
 } from 'lucide-react';
 
 export default function LandingPage({ onLogin, onRegister }) {
@@ -15,15 +16,18 @@ export default function LandingPage({ onLogin, onRegister }) {
             <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
               <Activity className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              LabInsight AI
-            </span>
+            <div>
+              <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                MediSaarthi
+              </span>
+              <p className="text-xs text-slate-400 -mt-1">Bridging Medical Gaps</p>
+            </div>
           </div>
           
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className="text-slate-300 hover:text-white transition-colors">Features</a>
             <a href="#how-it-works" className="text-slate-300 hover:text-white transition-colors">How It Works</a>
-            <a href="#pricing" className="text-slate-300 hover:text-white transition-colors">Pricing</a>
+            <a href="#demo" className="text-slate-300 hover:text-white transition-colors">Live Demo</a>
           </div>
           
           <div className="flex items-center gap-4">
@@ -35,7 +39,7 @@ export default function LandingPage({ onLogin, onRegister }) {
             </button>
             <button 
               onClick={onRegister}
-              className="px-5 py-2.5 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-purple-500/30 transition-all"
+              className="px-5 py-2.5 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-blue-500/30 transition-all"
             >
               Get Started
             </button>
@@ -55,7 +59,7 @@ export default function LandingPage({ onLogin, onRegister }) {
               
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
                 Transform Lab Reports Into{' '}
-                <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-purple-400 bg-clip-text text-transparent">
                   Actionable Insights
                 </span>
               </h1>
@@ -68,23 +72,23 @@ export default function LandingPage({ onLogin, onRegister }) {
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 <button 
                   onClick={onRegister}
-                  className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold text-lg hover:shadow-xl hover:shadow-purple-500/30 transition-all flex items-center justify-center gap-2 group"
+                  className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold text-lg hover:shadow-xl hover:shadow-blue-500/30 transition-all flex items-center justify-center gap-2 group"
                 >
                   Start Free Trial
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
-                <button className="px-8 py-4 bg-white/5 border border-slate-600 text-white rounded-xl font-semibold text-lg hover:bg-white/10 transition-all">
-                  Watch Demo
-                </button>
+                <a href="#demo" className="px-8 py-4 bg-white/5 border border-slate-600 text-white rounded-xl font-semibold text-lg hover:bg-white/10 transition-all text-center">
+                  See Live Demo
+                </a>
               </div>
               
               <div className="mt-10 flex items-center gap-8 justify-center lg:justify-start">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                  <CheckCircle2 className="w-5 h-5 text-blue-400" />
                   <span className="text-slate-400">No credit card required</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                  <CheckCircle2 className="w-5 h-5 text-blue-400" />
                   <span className="text-slate-400">HIPAA Compliant</span>
                 </div>
               </div>
@@ -97,7 +101,7 @@ export default function LandingPage({ onLogin, onRegister }) {
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-3 h-3 rounded-full bg-red-500"></div>
                     <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                    <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
+                    <div className="w-3 h-3 rounded-full bg-blue-500"></div>
                   </div>
                   <div className="bg-slate-900/50 rounded-xl p-4 mb-4">
                     <div className="flex items-center gap-2 text-slate-400 text-sm mb-2">
@@ -107,9 +111,9 @@ export default function LandingPage({ onLogin, onRegister }) {
                     <p className="text-white">"Show me all patients with high cholesterol levels"</p>
                   </div>
                   <div className="space-y-3">
-                    <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-3 flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                      <span className="text-emerald-300">Found 12 patients matching criteria</span>
+                    <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-3 flex items-center gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-blue-400" />
+                      <span className="text-blue-300">Found 12 patients matching criteria</span>
                     </div>
                     <div className="grid grid-cols-3 gap-3">
                       {[
@@ -178,37 +182,37 @@ export default function LandingPage({ onLogin, onRegister }) {
                 icon: FileText,
                 title: 'Smart OCR Extraction',
                 description: 'Upload lab report images and extract all data automatically using advanced OCR powered by PaddleOCR technology.',
-                color: 'blue'
+                color: 'emerald'
               },
               {
                 icon: Brain,
                 title: 'AI-Powered Parsing',
                 description: 'Our AI understands lab reports contextually, correctly identifying test names, values, units, and reference ranges.',
-                color: 'purple'
+                color: 'teal'
               },
               {
                 icon: MessageSquare,
                 title: 'Natural Language Queries',
                 description: 'Ask questions in plain English like "Show patients with low hemoglobin" and get instant results.',
-                color: 'pink'
+                color: 'cyan'
               },
               {
                 icon: BarChart3,
                 title: 'Visual Analytics',
                 description: 'Beautiful charts and visualizations help you understand trends and patterns across patient data.',
-                color: 'emerald'
+                color: 'blue'
               },
               {
                 icon: Database,
                 title: 'Secure Data Storage',
                 description: 'All patient data is securely stored with encryption and access controls. HIPAA compliant infrastructure.',
-                color: 'amber'
+                color: 'purple'
               },
               {
                 icon: Zap,
                 title: 'Lightning Fast',
                 description: 'Process reports in seconds, not minutes. Optimized for speed without compromising accuracy.',
-                color: 'cyan'
+                color: 'amber'
               }
             ].map((feature, i) => (
               <div 
@@ -273,6 +277,24 @@ export default function LandingPage({ onLogin, onRegister }) {
           </div>
         </div>
       </section>
+      <section id="demo" className="py-24 px-6 bg-slate-900/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+              See The Magic{' '}
+              <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                In Action
+              </span>
+            </h2>
+            <p className="text-xl text-slate-400">
+              Watch how MediSaarthi transforms lab reports in real-time
+            </p>
+          </div>
+          
+          {/* Animated Process Demo */}
+          <ProcessDemo />
+        </div>
+      </section>
 
       {/* Testimonials */}
       <section className="py-24 px-6">
@@ -286,19 +308,19 @@ export default function LandingPage({ onLogin, onRegister }) {
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
-                quote: "LabInsight AI has reduced our data entry time by 80%. The OCR accuracy is remarkable.",
-                author: "Dr. Sarah Chen",
-                role: "Chief Pathologist, Metro Hospital"
+                quote: "MediSaarthi has reduced our data entry time by 80%. The OCR accuracy is remarkable.",
+                author: "Dr. Priya Sharma",
+                role: "Chief Pathologist, Apollo Hospital"
               },
               {
                 quote: "The natural language queries are a game-changer. I can find patient trends in seconds.",
-                author: "Dr. Michael Roberts",
-                role: "Family Medicine, HealthFirst Clinic"
+                author: "Dr. Rajesh Kumar",
+                role: "Family Medicine, Max Healthcare"
               },
               {
-                quote: "Finally, a solution that understands the complexity of lab reports. Highly recommended.",
-                author: "Dr. Emily Taylor",
-                role: "Laboratory Director, Central Labs"
+                quote: "Finally, a solution that understands the complexity of Indian lab reports. Highly recommended.",
+                author: "Dr. Ananya Patel",
+                role: "Laboratory Director, Fortis Labs"
               }
             ].map((testimonial, i) => (
               <div key={i} className="bg-slate-800/30 border border-slate-700/50 rounded-2xl p-6">
@@ -318,91 +340,6 @@ export default function LandingPage({ onLogin, onRegister }) {
         </div>
       </section>
 
-      {/* Pricing Section */}
-      <section id="pricing" className="py-24 px-6 bg-slate-900/50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Simple, Transparent Pricing
-            </h2>
-            <p className="text-xl text-slate-400">
-              Start free, upgrade as you grow
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {[
-              {
-                name: 'Free',
-                price: '$0',
-                period: 'forever',
-                description: 'Perfect for trying out LabInsight AI',
-                features: ['50 reports/month', 'Basic OCR extraction', 'Natural language queries', 'Email support'],
-                cta: 'Get Started',
-                popular: false
-              },
-              {
-                name: 'Professional',
-                price: '$49',
-                period: '/month',
-                description: 'For individual practitioners',
-                features: ['500 reports/month', 'Advanced AI parsing', 'Priority processing', 'Analytics dashboard', 'Phone support', 'API access'],
-                cta: 'Start Free Trial',
-                popular: true
-              },
-              {
-                name: 'Enterprise',
-                price: 'Custom',
-                period: '',
-                description: 'For hospitals and large clinics',
-                features: ['Unlimited reports', 'Custom integrations', 'Dedicated support', 'On-premise option', 'SLA guarantee', 'Training included'],
-                cta: 'Contact Sales',
-                popular: false
-              }
-            ].map((plan, i) => (
-              <div 
-                key={i} 
-                className={`relative rounded-2xl p-8 ${
-                  plan.popular 
-                    ? 'bg-gradient-to-b from-blue-600/20 to-purple-600/20 border-2 border-blue-500/50' 
-                    : 'bg-slate-800/30 border border-slate-700/50'
-                }`}
-              >
-                {plan.popular && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full text-sm font-semibold text-white">
-                    Most Popular
-                  </div>
-                )}
-                <div className="text-lg font-semibold text-white mb-2">{plan.name}</div>
-                <div className="flex items-baseline gap-1 mb-2">
-                  <span className="text-4xl font-bold text-white">{plan.price}</span>
-                  <span className="text-slate-400">{plan.period}</span>
-                </div>
-                <p className="text-slate-400 mb-6">{plan.description}</p>
-                <ul className="space-y-3 mb-8">
-                  {plan.features.map((feature, j) => (
-                    <li key={j} className="flex items-center gap-2 text-slate-300">
-                      <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <button 
-                  onClick={plan.name === 'Enterprise' ? undefined : onRegister}
-                  className={`w-full py-3 rounded-xl font-semibold transition-all ${
-                    plan.popular
-                      ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:shadow-lg hover:shadow-purple-500/30'
-                      : 'bg-white/5 border border-slate-600 text-white hover:bg-white/10'
-                  }`}
-                >
-                  {plan.cta}
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="py-24 px-6">
         <div className="max-w-4xl mx-auto text-center">
@@ -410,11 +347,11 @@ export default function LandingPage({ onLogin, onRegister }) {
             Ready to Transform Your Lab Workflow?
           </h2>
           <p className="text-xl text-slate-400 mb-8">
-            Join thousands of healthcare professionals using LabInsight AI to save time and improve patient care.
+            Join thousands of healthcare professionals using MediSaarthi to save time and improve patient care.
           </p>
           <button 
             onClick={onRegister}
-            className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold text-lg hover:shadow-xl hover:shadow-purple-500/30 transition-all"
+            className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl font-semibold text-lg hover:shadow-xl hover:shadow-blue-500/30 transition-all"
           >
             Start Your Free Trial Today
           </button>
@@ -429,7 +366,10 @@ export default function LandingPage({ onLogin, onRegister }) {
               <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
                 <Activity className="w-6 h-6 text-white" />
               </div>
-              <span className="text-xl font-bold text-white">LabInsight AI</span>
+              <div>
+                <span className="text-xl font-bold text-white">MediSaarthi</span>
+                <p className="text-xs text-slate-400">Bridging Medical Gaps</p>
+              </div>
             </div>
             <div className="flex items-center gap-8 text-slate-400">
               <a href="#" className="hover:text-white transition-colors">Privacy</a>
@@ -437,7 +377,7 @@ export default function LandingPage({ onLogin, onRegister }) {
               <a href="#" className="hover:text-white transition-colors">Contact</a>
             </div>
             <div className="text-slate-500">
-              © 2026 LabInsight AI. All rights reserved.
+              © 2026 MediSaarthi. All rights reserved.
             </div>
           </div>
         </div>
@@ -445,3 +385,219 @@ export default function LandingPage({ onLogin, onRegister }) {
     </div>
   );
 }
+
+// Animated Process Demo Component
+function ProcessDemo() {
+  const [step, setStep] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(true);
+
+  useEffect(() => {
+    if (!isAnimating) return;
+    const timer = setInterval(() => {
+      setStep(prev => (prev + 1) % 4);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isAnimating]);
+
+  const steps = [
+    { 
+      title: 'Upload Report', 
+      subtitle: 'Drag & drop your lab report image',
+      icon: Upload 
+    },
+    { 
+      title: 'OCR Extraction', 
+      subtitle: 'AI extracts text from image',
+      icon: Scan 
+    },
+    { 
+      title: 'Smart Parsing', 
+      subtitle: 'Identifying tests, values & ranges',
+      icon: Brain 
+    },
+    { 
+      title: 'Ready to Query', 
+      subtitle: 'Data normalized and searchable',
+      icon: CheckCircle2 
+    }
+  ];
+
+  const sampleData = {
+    patient: 'Mr. Rajesh Kumar',
+    age: '45 Years',
+    tests: [
+      { name: 'Hemoglobin', value: '12.5', unit: 'g/dL', status: 'normal' },
+      { name: 'RBC Count', value: '4.2', unit: 'million/µL', status: 'normal' },
+      { name: 'WBC Count', value: '11500', unit: '/µL', status: 'high' },
+      { name: 'Platelet Count', value: '180000', unit: '/µL', status: 'normal' },
+      { name: 'Blood Sugar (F)', value: '142', unit: 'mg/dL', status: 'high' }
+    ]
+  };
+
+  return (
+    <div className="grid lg:grid-cols-2 gap-8 items-center">
+      {/* Steps Indicator */}
+      <div className="space-y-4">
+        {steps.map((s, i) => (
+          <div 
+            key={i}
+            onClick={() => { setStep(i); setIsAnimating(false); }}
+            className={`flex items-center gap-4 p-4 rounded-xl cursor-pointer transition-all ${
+              step === i 
+                ? 'bg-blue-500/20 border border-blue-500/50' 
+                : 'bg-slate-800/30 border border-slate-700/50 hover:bg-slate-800/50'
+            }`}
+          >
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all ${
+              step === i 
+                ? 'bg-gradient-to-br from-blue-500 to-purple-600' 
+                : 'bg-slate-700'
+            }`}>
+              <s.icon className={`w-6 h-6 ${step === i ? 'text-white' : 'text-slate-400'}`} />
+            </div>
+            <div className="flex-1">
+              <h4 className={`font-semibold ${step === i ? 'text-blue-400' : 'text-white'}`}>
+                {s.title}
+              </h4>
+              <p className="text-sm text-slate-400">{s.subtitle}</p>
+            </div>
+            {step === i && (
+              <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse" />
+            )}
+          </div>
+        ))}
+        
+        <button 
+          onClick={() => setIsAnimating(!isAnimating)}
+          className="mt-4 text-sm text-slate-400 hover:text-white transition-colors"
+        >
+          {isAnimating ? '⏸ Pause Animation' : '▶ Resume Animation'}
+        </button>
+      </div>
+
+      {/* Demo Visual */}
+      <div className="relative">
+        <div className="bg-slate-800/50 backdrop-blur-xl rounded-2xl border border-slate-700 p-6 shadow-2xl overflow-hidden">
+          {/* Window Controls */}
+          <div className="flex items-center gap-2 mb-4 pb-4 border-b border-slate-700">
+            <div className="w-3 h-3 rounded-full bg-red-500"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div className="w-3 h-3 rounded-full bg-blue-500"></div>
+            <span className="ml-4 text-sm text-slate-400">MediSaarthi Processing</span>
+          </div>
+
+          {/* Step 0: Upload */}
+          {step === 0 && (
+            <div className="animate-fadeIn text-center py-8">
+              <div className="w-20 h-20 mx-auto mb-4 bg-slate-700/50 rounded-2xl border-2 border-dashed border-blue-500/50 flex items-center justify-center animate-pulse">
+                <Upload className="w-10 h-10 text-blue-400" />
+              </div>
+              <p className="text-white font-semibold mb-2">Drop Lab Report Here</p>
+              <p className="text-sm text-slate-400">Supports PNG, JPEG, PDF</p>
+              <div className="mt-4 flex justify-center gap-2">
+                <div className="w-16 h-16 bg-slate-700 rounded-lg animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                <div className="w-16 h-16 bg-slate-700 rounded-lg animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                <div className="w-16 h-16 bg-slate-700 rounded-lg animate-bounce" style={{ animationDelay: '300ms' }}></div>
+              </div>
+            </div>
+          )}
+
+          {/* Step 1: OCR Scanning */}
+          {step === 1 && (
+            <div className="animate-fadeIn">
+              <div className="relative bg-slate-900 rounded-xl p-4 h-64 overflow-hidden">
+                {/* Scan Line Animation */}
+                <div className="absolute inset-0 overflow-hidden">
+                  <div className="absolute w-full h-1 bg-gradient-to-r from-transparent via-blue-400 to-transparent animate-scanLine"></div>
+                </div>
+                {/* Sample Text Being Extracted */}
+                <div className="space-y-2 text-xs font-mono">
+                  <div className="text-blue-400 animate-typeIn">Patient: Mr. Rajesh Kumar</div>
+                  <div className="text-slate-500 animate-typeIn" style={{ animationDelay: '0.3s' }}>Age: 45 Years | Male</div>
+                  <div className="text-slate-400 animate-typeIn" style={{ animationDelay: '0.6s' }}>─────────────────────</div>
+                  <div className="text-white animate-typeIn" style={{ animationDelay: '0.9s' }}>Hemoglobin: 12.5 g/dL</div>
+                  <div className="text-white animate-typeIn" style={{ animationDelay: '1.2s' }}>RBC Count: 4.2 million/µL</div>
+                  <div className="text-yellow-400 animate-typeIn" style={{ animationDelay: '1.5s' }}>WBC Count: 11500 /µL ⚠</div>
+                  <div className="text-white animate-typeIn" style={{ animationDelay: '1.8s' }}>Platelet: 180000 /µL</div>
+                  <div className="text-yellow-400 animate-typeIn" style={{ animationDelay: '2.1s' }}>Blood Sugar: 142 mg/dL ⚠</div>
+                </div>
+              </div>
+              <div className="mt-4 flex items-center gap-2 text-blue-400">
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span className="text-sm">Extracting text from image...</span>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI Parsing */}
+          {step === 2 && (
+            <div className="animate-fadeIn">
+              <div className="flex items-center gap-2 mb-4 text-blue-400">
+                <Brain className="w-5 h-5 animate-pulse" />
+                <span className="text-sm font-semibold">AI Analyzing Report Structure</span>
+              </div>
+              <div className="space-y-3">
+                {sampleData.tests.map((test, i) => (
+                  <div 
+                    key={i}
+                    className="flex items-center justify-between bg-slate-900/50 rounded-lg p-3 animate-slideIn"
+                    style={{ animationDelay: `${i * 0.2}s` }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`w-2 h-2 rounded-full ${
+                        test.status === 'high' ? 'bg-yellow-400' : 'bg-blue-400'
+                      }`}></div>
+                      <span className="text-white">{test.name}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className={`font-semibold ${
+                        test.status === 'high' ? 'text-yellow-400' : 'text-blue-400'
+                      }`}>{test.value}</span>
+                      <span className="text-slate-500 text-sm">{test.unit}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Ready */}
+          {step === 3 && (
+            <div className="animate-fadeIn text-center py-4">
+              <div className="w-16 h-16 mx-auto mb-4 bg-blue-500/20 rounded-full flex items-center justify-center">
+                <CheckCircle2 className="w-10 h-10 text-blue-400" />
+              </div>
+              <h4 className="text-xl font-bold text-white mb-2">Data Ready!</h4>
+              <p className="text-slate-400 text-sm mb-4">5 tests extracted • 2 abnormal values flagged</p>
+              
+              <div className="bg-slate-900/50 rounded-xl p-4 text-left">
+                <div className="flex items-center gap-2 text-slate-400 text-sm mb-2">
+                  <MessageSquare className="w-4 h-4" />
+                  Try a query:
+                </div>
+                <p className="text-white font-medium">"Show all abnormal values for this patient"</p>
+              </div>
+              
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-3">
+                  <div className="text-2xl font-bold text-blue-400">5</div>
+                  <div className="text-xs text-slate-400">Tests Extracted</div>
+                </div>
+                <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3">
+                  <div className="text-2xl font-bold text-yellow-400">2</div>
+                  <div className="text-xs text-slate-400">Abnormal Values</div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+        
+        {/* Background glow */}
+        <div className="absolute -inset-4 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-3xl blur-3xl -z-10"></div>
+      </div>
+    </div>
+  );
+}
+
+// Import Loader2 for the component
+const Loader2Icon = Loader2;

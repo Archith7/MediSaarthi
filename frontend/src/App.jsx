@@ -190,8 +190,8 @@ function Sidebar({ active, setActive, collapsed, setCollapsed }) {
               <Activity className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="font-bold text-lg gradient-text">LabInsight</h1>
-              <p className="text-xs text-slate-400">AI Analytics</p>
+              <h1 className="font-bold text-lg bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">MediSaarthi</h1>
+              <p className="text-xs text-slate-400">Bridging Medical Gaps</p>
             </div>
           </div>
         )}
@@ -207,7 +207,7 @@ function Sidebar({ active, setActive, collapsed, setCollapsed }) {
             onClick={() => setActive(item.id)}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
               active === item.id 
-                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg' 
+                ? 'bg-gradient-to-r from-purple-600 to-purple-600 text-white shadow-lg' 
                 : 'text-slate-400 hover:bg-slate-700/50 hover:text-white'
             }`}
           >
@@ -243,7 +243,7 @@ function Sidebar({ active, setActive, collapsed, setCollapsed }) {
 
       <div className="p-4 border-t border-slate-700/50">
         <div className={`flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-800/50 ${collapsed && 'justify-center'}`}>
-          <div className={`w-3 h-3 rounded-full pulse-dot ${online ? 'bg-emerald-500' : 'bg-red-500'}`} />
+          <div className={`w-3 h-3 rounded-full pulse-dot ${online ? 'bg-blue-500' : 'bg-red-500'}`} />
           {!collapsed && <span className="text-sm text-slate-400">{online ? 'API Online' : 'API Offline'}</span>}
         </div>
       </div>
@@ -331,7 +331,7 @@ function Dashboard() {
         <StatCard icon={Users} label="Total Patients" value={stats?.total_patients} gradient="bg-gradient-to-br from-blue-500 to-blue-700" />
         <StatCard icon={FlaskConical} label="Total Tests" value={stats?.total_tests} gradient="bg-gradient-to-br from-purple-500 to-purple-700" />
         <StatCard icon={AlertTriangle} label="Abnormal Results" value={stats?.abnormal_count} gradient="bg-gradient-to-br from-red-500 to-red-700" />
-        <StatCard icon={FileText} label="Test Types" value={stats?.unique_tests} gradient="bg-gradient-to-br from-emerald-500 to-emerald-700" />
+        <StatCard icon={FileText} label="Test Types" value={stats?.unique_tests} gradient="bg-gradient-to-br from-blue-500 to-emerald-700" />
         <StatCard icon={Activity} label="Abnormal Rate" value={stats?.abnormal_rate ? `${stats.abnormal_rate}%` : '-'} gradient="bg-gradient-to-br from-orange-500 to-orange-700" />
       </div>
 
@@ -530,8 +530,8 @@ function Chat() {
                                         <div className="text-slate-400 text-xs mb-1">Total Tests</div>
                                         <div className="text-white font-bold text-lg">{totalCount}</div>
                                       </div>
-                                      <div className="bg-emerald-500/10 rounded-lg p-3 border border-emerald-500/30">
-                                        <div className="text-emerald-400 text-xs mb-1">Normal</div>
+                                      <div className="bg-blue-500/10 rounded-lg p-3 border border-blue-500/30">
+                                        <div className="text-blue-400 text-xs mb-1">Normal</div>
                                         <div className="text-emerald-300 font-bold text-lg">{allNormalCount}</div>
                                       </div>
                                       <div className="bg-red-500/10 rounded-lg p-3 border border-red-500/30">
@@ -585,7 +585,7 @@ function Chat() {
                                       </ResponsiveContainer>
                                       <div className="mt-3 flex gap-4 justify-center text-xs">
                                         <div className="flex items-center gap-2">
-                                          <div className="w-3 h-3 rounded bg-emerald-500"></div>
+                                          <div className="w-3 h-3 rounded bg-blue-500"></div>
                                           <span className="text-slate-400">Normal</span>
                                         </div>
                                         <div className="flex items-center gap-2">
@@ -861,11 +861,11 @@ function UploadPage() {
   if (success) {
     return (
       <div className="animate-fade-in">
-        <div className="glass rounded-2xl p-12 text-center border-2 border-emerald-500">
-          <div className="w-20 h-20 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Check className="w-12 h-12 text-emerald-400" />
+        <div className="glass rounded-2xl p-12 text-center border-2 border-blue-500">
+          <div className="w-20 h-20 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+            <Check className="w-12 h-12 text-blue-400" />
           </div>
-          <h2 className="text-3xl font-bold text-emerald-400 mb-2">Success!</h2>
+          <h2 className="text-3xl font-bold text-blue-400 mb-2">Success!</h2>
           <p className="text-slate-300 mb-4">
             Lab report for <span className="text-white font-semibold">{extractedData?.patient_info?.name}</span> has been saved successfully.
           </p>
@@ -959,7 +959,7 @@ function UploadPage() {
         <div className="glass rounded-2xl p-6 mb-6">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
-              <Activity className="w-5 h-5 text-emerald-400" />
+              <Activity className="w-5 h-5 text-blue-400" />
               Test Results ({extractedData.tests.length})
             </h2>
             <button
@@ -976,7 +976,7 @@ function UploadPage() {
               <div key={index} className="bg-slate-800/50 rounded-lg p-4 border border-slate-700">
                 <div className="flex justify-between items-start mb-3">
                   <div className="flex items-center gap-2">
-                    <div className={`w-2 h-2 rounded-full ${test.is_abnormal ? 'bg-red-500' : 'bg-emerald-500'}`} />
+                    <div className={`w-2 h-2 rounded-full ${test.is_abnormal ? 'bg-red-500' : 'bg-blue-500'}`} />
                     <span className="text-sm font-medium text-slate-400">Test #{index + 1}</span>
                   </div>
                   <button
@@ -1125,8 +1125,8 @@ function UploadPage() {
           <p className="text-sm text-slate-400">Review and edit extracted data</p>
         </div>
         <div className="glass rounded-xl p-6 text-center">
-          <div className="w-12 h-12 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
-            <Check className="w-6 h-6 text-emerald-400" />
+          <div className="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+            <Check className="w-6 h-6 text-blue-400" />
           </div>
           <h3 className="font-semibold mb-2">3. Save</h3>
           <p className="text-sm text-slate-400">Data ready for queries</p>
@@ -1232,7 +1232,7 @@ function PatientsPage() {
                 
                 <div className="flex justify-between items-center">
                   <span className="text-slate-400 text-sm">Health Status</span>
-                  <span className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 ${patient.has_abnormal ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'}`}>
+                  <span className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 ${patient.has_abnormal ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'bg-blue-500/20 text-blue-400 border border-blue-500/30'}`}>
                     {patient.has_abnormal ? (
                       <>
                         <AlertTriangle className="w-3 h-3" />
@@ -1407,7 +1407,7 @@ function PatientsPage() {
                             </ResponsiveContainer>
                             <div className="mt-4 flex gap-6 justify-center text-sm">
                               <div className="flex items-center gap-2">
-                                <div className="w-4 h-4 rounded bg-emerald-500"></div>
+                                <div className="w-4 h-4 rounded bg-blue-500"></div>
                                 <span className="text-slate-300">Normal Range</span>
                               </div>
                               <div className="flex items-center gap-2">
@@ -1553,7 +1553,7 @@ function PatientsPage() {
                               className={`p-4 rounded-lg border-2 ${
                                 test.is_abnormal 
                                   ? 'bg-red-500/10 border-red-500/30' 
-                                  : 'bg-emerald-500/10 border-emerald-500/30'
+                                  : 'bg-blue-500/10 border-blue-500/30'
                               }`}
                             >
                               <div className="flex justify-between items-start mb-2">
@@ -1566,7 +1566,7 @@ function PatientsPage() {
                                 <div className="flex items-baseline gap-2">
                                   <span className="text-slate-400 text-xs">Value:</span>
                                   <span className={`text-xl font-bold ${
-                                    test.is_abnormal ? 'text-red-400' : 'text-emerald-400'
+                                    test.is_abnormal ? 'text-red-400' : 'text-blue-400'
                                   }`}>
                                     {test.value} {test.unit || ''}
                                   </span>

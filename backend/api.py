@@ -67,12 +67,12 @@ class IngestRequest(BaseModel):
 async def lifespan(app: FastAPI):
     """Startup and shutdown events"""
     # Startup
-    print("🚀 Starting Lab Analytics API...")
+    print("[*] Starting Lab Analytics API...")
     await mongo_manager.connect()
-    print("✅ MongoDB connected")
+    print("[+] MongoDB connected")
     yield
     # Shutdown
-    print("👋 Shutting down...")
+    print("[*] Shutting down...")
     await mongo_manager.close()
 
 
@@ -155,8 +155,10 @@ async def register(user_data: UserCreate):
     except HTTPException:
         raise
     except Exception as e:
+        import traceback
         print(f"[Auth] Registration error: {e}")
-        raise HTTPException(status_code=500, detail="Registration failed")
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Registration failed: {str(e)}")
 
 
 @app.post("/api/auth/login", response_model=Token)
