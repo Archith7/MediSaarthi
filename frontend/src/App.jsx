@@ -7,7 +7,8 @@ import {
 } from 'lucide-react';
 import { BarChart, Bar, PieChart, Pie, Cell, LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend, CartesianGrid } from 'recharts';
 
-const API_BASE = '/api';
+// API Base URL - uses environment variable for production, localhost for development
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 // Format message with markdown-like rendering
 function FormattedMessage({ text }) {
