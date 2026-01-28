@@ -3,12 +3,23 @@ import {
   LayoutDashboard, MessageSquare, Upload, Users, Activity,
   Send, Bot, User, RefreshCw, AlertTriangle, TrendingUp, 
   TrendingDown, FileText, FlaskConical, ChevronLeft, Menu,
-  Check, X, Plus, Save, Loader2
+  Check, X, Plus, Save, Loader2, LogOut
 } from 'lucide-react';
 import { BarChart, Bar, PieChart, Pie, Cell, LineChart, Line, ResponsiveContainer, XAxis, YAxis, Tooltip, Legend, CartesianGrid } from 'recharts';
 
+// Import Auth and Landing components
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import LandingPage from './components/LandingPage';
+import AuthPages from './components/AuthPages';
+
 // API Base URL - uses environment variable for production, localhost for development
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
+
+// Get auth token helper
+const getAuthHeader = () => {
+  const token = localStorage.getItem('token');
+  return token ? { 'Authorization': `Bearer ${token}` } : {};
+};
 
 // Format message with markdown-like rendering
 function FormattedMessage({ text }) {
@@ -155,6 +166,7 @@ const api = {
 // Sidebar Component
 function Sidebar({ active, setActive, collapsed, setCollapsed }) {
   const [online, setOnline] = useState(false);
+  const { user, logout } = useAuth();
   
   useEffect(() => {
     api.checkHealth().then(setOnline);
@@ -178,7 +190,7 @@ function Sidebar({ active, setActive, collapsed, setCollapsed }) {
               <Activity className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="font-bold text-lg gradient-text">LabAssist</h1>
+              <h1 className="font-bold text-lg gradient-text">LabInsight</h1>
               <p className="text-xs text-slate-400">AI Analytics</p>
             </div>
           </div>
@@ -204,6 +216,30 @@ function Sidebar({ active, setActive, collapsed, setCollapsed }) {
           </button>
         ))}
       </nav>
+
+      {/* User Info */}
+      {user && (
+        <div className="p-4 border-t border-slate-700/50">
+          <div className={`flex items-center gap-3 px-3 py-2 ${collapsed ? 'justify-center' : ''}`}>
+            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+              {user.full_name?.charAt(0)?.toUpperCase() || 'U'}
+            </div>
+            {!collapsed && (
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-white truncate">{user.full_name}</p>
+                <p className="text-xs text-slate-400 truncate">{user.email}</p>
+              </div>
+            )}
+          </div>
+          <button
+            onClick={logout}
+            className={`w-full mt-2 flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-400 hover:bg-red-500/10 hover:text-red-400 transition-all ${collapsed ? 'justify-center' : ''}`}
+          >
+            <LogOut className="w-5 h-5 flex-shrink-0" />
+            {!collapsed && <span className="text-sm font-medium">Sign Out</span>}
+          </button>
+        </div>
+      )}
 
       <div className="p-4 border-t border-slate-700/50">
         <div className={`flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-800/50 ${collapsed && 'justify-center'}`}>
@@ -1618,8 +1654,8 @@ function PatientsPage() {
   );
 }
 
-// Main App
-function App() {
+// Main Dashboard App (Protected)
+function DashboardApp() {
   const [activePage, setActivePage] = useState('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
@@ -1643,4 +1679,56 @@ function App() {
   );
 }
 
-export default App;
+// Main App with Authentication
+function App() {
+  const [authMode, setAuthMode] = useState(null); // null = landing, 'login', 'register'
+  const { isAuthenticated, loading } = useAuth();
+
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="w-12 h-12 text-blue-500 animate-spin mx-auto mb-4" />
+          <p className="text-slate-400">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // If authenticated, show dashboard
+  if (isAuthenticated) {
+    return <DashboardApp />;
+  }
+
+  // Show auth pages
+  if (authMode === 'login' || authMode === 'register') {
+    return (
+      <AuthPages 
+        mode={authMode} 
+        onModeChange={setAuthMode}
+        onSuccess={() => setAuthMode(null)}
+        onBack={() => setAuthMode(null)}
+      />
+    );
+  }
+
+  // Show landing page
+  return (
+    <LandingPage 
+      onLogin={() => setAuthMode('login')}
+      onRegister={() => setAuthMode('register')}
+    />
+  );
+}
+
+// Wrap App with AuthProvider
+function AppWithAuth() {
+  return (
+    <AuthProvider>
+      <App />
+    </AuthProvider>
+  );
+}
+
+export default AppWithAuth;

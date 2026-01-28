@@ -15,11 +15,12 @@ os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 from pathlib import Path
 from typing import Dict, Any, Optional
 from contextlib import asynccontextmanager
+from datetime import datetime
 
 from dotenv import load_dotenv
 load_dotenv()  # Load .env file
 
-from fastapi import FastAPI, HTTPException, Query, Body, UploadFile, File
+from fastapi import FastAPI, HTTPException, Query, Body, UploadFile, File, Depends, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -99,6 +100,149 @@ app.add_middleware(
 
 
 # ==================== ENDPOINTS ====================
+
+# ==================== AUTHENTICATION ====================
+
+from modules.auth import (
+    UserCreate, UserLogin, UserResponse, Token,
+    get_password_hash, verify_password, create_access_token,
+    get_current_user, get_optional_user
+)
+import uuid
+
+
+@app.post("/api/auth/register", response_model=Token)
+async def register(user_data: UserCreate):
+    """Register a new user"""
+    try:
+        # Check if user already exists
+        existing_user = await mongo_manager.db.users.find_one({"email": user_data.email})
+        if existing_user:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Email already registered"
+            )
+        
+        # Create user document
+        user_id = str(uuid.uuid4())
+        user_doc = {
+            "_id": user_id,
+            "email": user_data.email,
+            "full_name": user_data.full_name,
+            "organization": user_data.organization,
+            "hashed_password": get_password_hash(user_data.password),
+            "created_at": datetime.now(),
+            "is_active": True
+        }
+        
+        await mongo_manager.db.users.insert_one(user_doc)
+        
+        # Create access token
+        access_token = create_access_token(
+            data={"sub": user_id, "email": user_data.email}
+        )
+        
+        return Token(
+            access_token=access_token,
+            user=UserResponse(
+                id=user_id,
+                email=user_data.email,
+                full_name=user_data.full_name,
+                organization=user_data.organization,
+                created_at=user_doc["created_at"]
+            )
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"[Auth] Registration error: {e}")
+        raise HTTPException(status_code=500, detail="Registration failed")
+
+
+@app.post("/api/auth/login", response_model=Token)
+async def login(credentials: UserLogin):
+    """Login and get access token"""
+    try:
+        # Find user
+        user = await mongo_manager.db.users.find_one({"email": credentials.email})
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid email or password"
+            )
+        
+        # Verify password
+        if not verify_password(credentials.password, user["hashed_password"]):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid email or password"
+            )
+        
+        # Check if active
+        if not user.get("is_active", True):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Account is disabled"
+            )
+        
+        # Create access token
+        access_token = create_access_token(
+            data={"sub": user["_id"], "email": user["email"]}
+        )
+        
+        return Token(
+            access_token=access_token,
+            user=UserResponse(
+                id=user["_id"],
+                email=user["email"],
+                full_name=user["full_name"],
+                organization=user.get("organization"),
+                created_at=user["created_at"]
+            )
+        )
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"[Auth] Login error: {e}")
+        raise HTTPException(status_code=500, detail="Login failed")
+
+
+@app.get("/api/auth/me", response_model=UserResponse)
+async def get_me(current_user: dict = Depends(get_current_user)):
+    """Get current user profile"""
+    return UserResponse(
+        id=current_user["_id"],
+        email=current_user["email"],
+        full_name=current_user["full_name"],
+        organization=current_user.get("organization"),
+        created_at=current_user["created_at"],
+        is_active=current_user.get("is_active", True)
+    )
+
+
+@app.put("/api/auth/profile")
+async def update_profile(
+    full_name: Optional[str] = Body(None),
+    organization: Optional[str] = Body(None),
+    current_user: dict = Depends(get_current_user)
+):
+    """Update user profile"""
+    update_data = {}
+    if full_name is not None:
+        update_data["full_name"] = full_name
+    if organization is not None:
+        update_data["organization"] = organization
+    
+    if update_data:
+        await mongo_manager.db.users.update_one(
+            {"_id": current_user["_id"]},
+            {"$set": update_data}
+        )
+    
+    return {"success": True, "message": "Profile updated"}
+
+
+# ==================== PUBLIC ENDPOINTS ====================
 
 @app.get("/")
 async def root():
